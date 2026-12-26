@@ -1,0 +1,6 @@
+# Other people's words and private client work. Never upload these.
+clients/
+
+__pycache__/
+*.pyc
+.DS_Store
