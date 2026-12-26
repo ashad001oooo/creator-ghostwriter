@@ -1,0 +1,24 @@
+name: tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  selftest:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - run: python skills/creator-ghostwriter/scripts/study.py --selftest
+        env:
+          PYTHONUTF8: "1"
+      - run: python skills/creator-ghostwriter/scripts/news.py --selftest
+        env:
+          PYTHONUTF8: "1"
+      - run: python skills/creator-ghostwriter/scripts/check_drafts.py --selftest
+        env:
+          PYTHONUTF8: "1"
